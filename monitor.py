@@ -45,7 +45,7 @@ def normalize(text: str) -> str:
 
 def fetch(url: str) -> str:
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=30) as resp:
+    with urllib.request.urlopen(req, timeout=15) as resp:
         return resp.read().decode("utf-8", "replace")
 
 
@@ -90,7 +90,7 @@ def send_telegram(message: str) -> bool:
     }).encode()
     req = urllib.request.Request(
         f"https://api.telegram.org/bot{token}/sendMessage", data=data)
-    with urllib.request.urlopen(req, timeout=30) as resp:
+    with urllib.request.urlopen(req, timeout=15) as resp:
         ok = json.loads(resp.read().decode()).get("ok", False)
     print("telegram send ok:", ok)
     return ok
