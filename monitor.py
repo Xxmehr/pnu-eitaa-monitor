@@ -140,6 +140,10 @@ def main() -> int:
     # file is left untouched so the next run retries the same alerts
     # instead of silently losing a deadline.
     messages = []
+    if os.environ.get("SEND_TEST", "").strip() == "1":
+        messages.append(
+            "✅ تست مانیتور مستقل کانال‌های ایتای دانشگاه پیام نور موفق بود.\n"
+            "از این به بعد اطلاعیه‌های ثبت‌نام، انتخاب واحد، محل آزمون، کارت ورود و مهلت‌های کوتاه همین‌جا هشدار داده می‌شوند.")
     if first_run:
         messages.append(
             "✅ مانیتور مستقل کانال‌های ایتای دانشگاه پیام نور فعال شد.\n"
